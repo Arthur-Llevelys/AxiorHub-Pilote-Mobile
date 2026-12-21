@@ -1,0 +1,19 @@
+name: Vérifier Pilote iPhone
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  simulateur:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash verifier-mac.sh
+      - run: ditto -c -k --keepParent build/DerivedData/Build/Products/Debug-iphonesimulator/Pilote.app Pilote-Simulateur.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pilote-simulateur-iOS
+          path: Pilote-Simulateur.zip
+          retention-days: 7

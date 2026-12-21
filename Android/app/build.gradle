@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' version '9.2.1' }
+android {
+    namespace 'com.axiorhub.pilote.mobile'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.axiorhub.pilote.mobile'
+        minSdk 28
+        targetSdk 36
+        versionCode 5612801
+        versionName '5.6.128-mobile.1'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
